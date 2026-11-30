@@ -1,0 +1,57 @@
+{
+  "id": 3,
+  "name": "Ruined Village",
+  "theme": "village",
+  "map": [
+    820,
+    520
+  ],
+  "rain": true,
+  "waves": [
+    {
+      "monster": 4,
+      "zombie": 2
+    },
+    {
+      "zombie": 5,
+      "monster": 3
+    },
+    {
+      "zombie": 7,
+      "monster": 4
+    }
+  ],
+  "reward": [
+    "shotgun"
+  ],
+  "reward_text": "Reward: Shotgun (1) - swap in the loadout screen",
+  "weather": "",
+  "ground": [
+    [
+      "puddle",
+      8
+    ]
+  ],
+  "props": [
+    [
+      "house",
+      5
+    ],
+    [
+      "car",
+      4
+    ],
+    [
+      "debris",
+      10
+    ],
+    [
+      "furniture",
+      9
+    ],
+    [
+      "barrel",
+      3
+    ]
+  ]
+}

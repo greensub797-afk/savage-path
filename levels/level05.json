@@ -1,0 +1,60 @@
+{
+  "id": 5,
+  "name": "Abandoned Military Outpost",
+  "theme": "outpost",
+  "map": [
+    880,
+    540
+  ],
+  "rain": true,
+  "waves": [
+    {
+      "soldier": 3,
+      "mutant_soldier": 2
+    },
+    {
+      "elite_boss": 1,
+      "soldier": 2,
+      "mutant_soldier": 2
+    }
+  ],
+  "reward": [],
+  "reward_text": "",
+  "weather": "ash",
+  "ground": [
+    [
+      "puddle",
+      6
+    ]
+  ],
+  "props": [
+    [
+      "flag",
+      6
+    ],
+    [
+      "sign",
+      7
+    ],
+    [
+      "jeep",
+      3
+    ],
+    [
+      "heli",
+      1
+    ],
+    [
+      "tank",
+      2
+    ],
+    [
+      "rock",
+      2
+    ],
+    [
+      "barrel",
+      4
+    ]
+  ]
+}

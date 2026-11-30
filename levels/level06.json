@@ -1,0 +1,55 @@
+{
+  "id": 6,
+  "name": "Mountain Pass",
+  "theme": "mountain",
+  "map": [
+    920,
+    540
+  ],
+  "rain": false,
+  "waves": [
+    {
+      "monster": 4,
+      "zombie": 3,
+      "soldier": 3
+    },
+    {
+      "mutant_monster": 2,
+      "mutant_soldier": 3,
+      "soldier": 2
+    },
+    {
+      "mini_elite": 1,
+      "mutant_monster": 2,
+      "monster": 3,
+      "zombie": 3,
+      "mutant_soldier": 2
+    }
+  ],
+  "reward": [],
+  "reward_text": "",
+  "weather": "snow",
+  "ground": [],
+  "props": [
+    [
+      "bigrock",
+      8
+    ],
+    [
+      "pine",
+      16
+    ],
+    [
+      "bush",
+      10
+    ],
+    [
+      "ropebridge",
+      2
+    ],
+    [
+      "rock",
+      5
+    ]
+  ]
+}

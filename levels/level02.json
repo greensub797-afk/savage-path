@@ -1,0 +1,63 @@
+{
+  "id": 2,
+  "name": "Muddy Forest",
+  "theme": "forest",
+  "map": [
+    800,
+    500
+  ],
+  "rain": true,
+  "waves": [
+    {
+      "armed_monster": 3
+    },
+    {
+      "monster": 3,
+      "armed_monster": 3
+    },
+    {
+      "armed_monster": 7
+    }
+  ],
+  "reward": [
+    "melee"
+  ],
+  "reward_text": "Reward: Melee weapon (3)",
+  "weather": "",
+  "ground": [
+    [
+      "mud",
+      14
+    ],
+    [
+      "puddle",
+      12
+    ]
+  ],
+  "props": [
+    [
+      "tree_tall",
+      8
+    ],
+    [
+      "tree_med",
+      8
+    ],
+    [
+      "tree_small",
+      8
+    ],
+    [
+      "root",
+      11
+    ],
+    [
+      "bones",
+      7
+    ],
+    [
+      "rock",
+      3
+    ]
+  ]
+}

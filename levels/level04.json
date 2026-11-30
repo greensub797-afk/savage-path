@@ -1,0 +1,60 @@
+{
+  "id": 4,
+  "name": "River Bridge",
+  "theme": "bridge",
+  "map": [
+    840,
+    480
+  ],
+  "rain": true,
+  "waves": [
+    {
+      "soldier": 3,
+      "monster": 3
+    },
+    {
+      "soldier": 4,
+      "monster": 4
+    },
+    {
+      "soldier": 6,
+      "monster": 5
+    }
+  ],
+  "reward": [],
+  "reward_text": "",
+  "weather": "",
+  "ground": [
+    [
+      "river",
+      0.4,
+      84
+    ],
+    [
+      "bridge",
+      0.3
+    ],
+    [
+      "bridge",
+      0.7
+    ]
+  ],
+  "props": [
+    [
+      "barrel",
+      8
+    ],
+    [
+      "plant",
+      16
+    ],
+    [
+      "platform",
+      4
+    ],
+    [
+      "rock",
+      3
+    ]
+  ]
+}

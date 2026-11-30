@@ -1,0 +1,85 @@
+{
+  "id": 7,
+  "name": "Abandoned Quarantine District",
+  "theme": "quarantine",
+  "map": [
+    1000,
+    600
+  ],
+  "rain": true,
+  "waves": [
+    {
+      "monster": 4,
+      "zombie": 4,
+      "soldier": 4
+    },
+    {
+      "mutant_monster": 3,
+      "mutant_soldier": 3,
+      "soldier": 3
+    },
+    {
+      "mini_elite": 1,
+      "mutant_monster": 3,
+      "monster": 3,
+      "zombie": 3,
+      "mutant_soldier": 3,
+      "soldier": 2
+    }
+  ],
+  "reward": [],
+  "reward_text": "",
+  "weather": "",
+  "ground": [
+    [
+      "road",
+      0.55
+    ]
+  ],
+  "props": [
+    [
+      "apartment",
+      3,
+      "top"
+    ],
+    [
+      "hospital",
+      1,
+      "top"
+    ],
+    [
+      "shop",
+      2,
+      "top"
+    ],
+    [
+      "shop",
+      1,
+      "bottom"
+    ],
+    [
+      "car",
+      5
+    ],
+    [
+      "bus",
+      2
+    ],
+    [
+      "truck",
+      2
+    ],
+    [
+      "roadsign",
+      5
+    ],
+    [
+      "trash",
+      10
+    ],
+    [
+      "lamp",
+      8
+    ]
+  ]
+}

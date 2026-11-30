@@ -1,0 +1,61 @@
+{
+  "id": 1,
+  "name": "Rainy Camp",
+  "theme": "camp",
+  "map": [
+    760,
+    480
+  ],
+  "rain": true,
+  "waves": [
+    {
+      "monster": 3
+    },
+    {
+      "monster": 5
+    },
+    {
+      "monster": 7
+    }
+  ],
+  "reward": [
+    "rifle",
+    "grenade"
+  ],
+  "reward_text": "Reward: Assault Rifle (1) + Grenades (4)",
+  "weather": "",
+  "ground": [
+    [
+      "mud",
+      8
+    ]
+  ],
+  "props": [
+    [
+      "cave",
+      1,
+      "topc"
+    ],
+    [
+      "tent",
+      5
+    ],
+    [
+      "campfire",
+      2
+    ],
+    [
+      "sleepbag",
+      6
+    ],
+    [
+      "tree",
+      11,
+      "edge"
+    ],
+    [
+      "rock",
+      7
+    ]
+  ]
+}
