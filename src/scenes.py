@@ -4,7 +4,7 @@ import os
 import random
 import pygame
 from . import gfx
-from .settings import path, W, H, save_settings
+from .settings import path, W, H, MAX_LEVEL, save_settings
 from .story import ENDING
 
 
@@ -207,16 +207,16 @@ class MenuScene(Scene):
 
         # ---- Centered tactical menu panel
         n = len(self.items)
-        row_h = 25
+        row_h = 23 if n >= 5 else 25
         pw = 204
-        ph = n * row_h + 18
+        ph = n * row_h + 16
         px0 = W // 2 - pw // 2
-        py0 = 104 if n >= 4 else 116
+        py0 = 102 if n >= 5 else (104 if n >= 4 else 116)
         draw_panel(surf, (px0, py0, pw, ph), accent=(208, 52, 56), alpha=208)
 
         self.rects = []
         for i, (label, _) in enumerate(self.items):
-            by = py0 + 9 + i * row_h
+            by = py0 + 8 + i * row_h
             btn = pygame.Rect(px0 + 10, by, pw - 20, row_h - 4)
             sel = i == self.sel
             lbl = label() if callable(label) else label
@@ -239,7 +239,7 @@ class MenuScene(Scene):
         done_n = len(self.game.save.get("completed", []))
         gfx.text(surf, "W/S: Navigate   Enter/Click: Select", (W // 2, H - 11), 11, (140, 140, 165), center=True)
         if done_n > 0:
-            gfx.text(surf, "MISSIONS: %d/10" % done_n, (W - 8, H - 11), 11, (168, 225, 115), right=True)
+            gfx.text(surf, "MISSIONS: %d/%d" % (done_n, MAX_LEVEL), (W - 8, H - 11), 11, (168, 225, 115), right=True)
 
 
 class SettingsScene(Scene):
@@ -356,41 +356,52 @@ BIOME_COLORS = [
     (128, 96, 64),   # 1 Rainy Camp
     (82, 140, 68),   # 2 Muddy Forest
     (168, 92, 66),   # 3 Ruined Village
-    (66, 152, 182),  # 4 River Bridge
-    (208, 56, 56),   # 5 Outpost (Boss)
-    (176, 206, 232), # 6 Mountain Pass
-    (216, 164, 58),  # 7 Quarantine District
-    (66, 188, 178),  # 8 Underground Lab
-    (226, 122, 48),  # 9 Contaminated Power Plant
-    (152, 244, 62),  # 10 Mutation Core (Final Boss)
+    (66, 188, 178),  # 4 Underground Research Facility
+    (226, 122, 48),  # 5 Contaminated Power Plant
+    (152, 244, 62),  # 6 The Mutation Core (Final Boss)
 ]
 
 
 class LevelSelectScene(Scene):
-    def __init__(self, game):
+    def __init__(self, game, back=None):
         self.game = game
-        self.sel = min(9, max(0, game.save["max_level"] - 1))
+        self.back = back or game.goto_menu
+        cur = game.save.get("continue_level", 1) if game.save.get("started") else game.save.get("max_level", 1)
+        self.sel = min(MAX_LEVEL - 1, max(0, cur - 1))
         self.bd = Backdrop(game)
         self.names = []
-        for i in range(1, 11):
+        for i in range(1, MAX_LEVEL + 1):
             with open(path("levels", "level%02d.json" % i), "r", encoding="utf-8") as f:
                 self.names.append(json.load(f)["name"])
-        self.rects = [pygame.Rect(24 + (i % 2) * 222, 72 + (i // 2) * 33, 210, 28) for i in range(10)]
+        self.rects = [pygame.Rect(24 + (i % 2) * 222, 82 + (i // 2) * 48, 210, 36) for i in range(MAX_LEVEL)]
 
     def go(self, i):
-        if i + 1 <= self.game.save["max_level"]:
-            self.game.audio.play("select")
-            self.game.start_level(i + 1)
+        lid = i + 1
+        s = self.game.save
+        s["max_level"] = max(s.get("max_level", 1), lid)
+        # Grant prior campaign weapon unlocks when skipping ahead to a later level
+        needed = []
+        if lid >= 2:
+            needed += ["rifle", "grenade"]
+        if lid >= 3:
+            needed += ["melee"]
+        if lid >= 4:
+            needed += ["shotgun"]
+        for item in needed:
+            if item not in s["unlocked"]:
+                s["unlocked"].append(item)
+        self.game.audio.play("select")
+        self.game.start_level(lid)
 
     def event(self, ev):
         if ev.type == pygame.KEYDOWN:
             if ev.key == pygame.K_ESCAPE:
-                self.game.goto_menu()
+                self.back()
             elif ev.key in (pygame.K_DOWN, pygame.K_s):
-                self.sel = (self.sel + 2) % 10
+                self.sel = (self.sel + 2) % MAX_LEVEL
                 self.game.audio.play("click", 0.5)
             elif ev.key in (pygame.K_UP, pygame.K_w):
-                self.sel = (self.sel - 2) % 10
+                self.sel = (self.sel - 2) % MAX_LEVEL
                 self.game.audio.play("click", 0.5)
             elif ev.key in (pygame.K_LEFT, pygame.K_a, pygame.K_RIGHT, pygame.K_d):
                 self.sel ^= 1
@@ -413,34 +424,33 @@ class LevelSelectScene(Scene):
     def draw(self, surf):
         self.bd.draw(surf)
         self.bd.draw_fx(surf)
-        draw_title(surf, "SELECT MISSION", y=34, size=36)
+        draw_title(surf, "SELECT LEVEL", y=34, size=36)
         completed = set(self.game.save.get("completed", []))
         for i, r in enumerate(self.rects):
-            ok = i + 1 <= self.game.save["max_level"]
             done = (i + 1) in completed
             sel = i == self.sel
-            accent = BIOME_COLORS[i] if ok else (48, 48, 60)
+            accent = BIOME_COLORS[i]
             card = pygame.Surface((r.w, r.h), pygame.SRCALPHA)
-            card.fill((34, 24, 42, 220) if (sel and ok) else (16, 14, 24, 200) if ok else (12, 12, 18, 175))
+            card.fill((34, 24, 42, 220) if sel else (16, 14, 24, 200))
             surf.blit(card, r.topleft)
             # left biome color bar
             pygame.draw.rect(surf, accent, (r.x, r.y, 4, r.h))
-            border = (248, 206, 86) if (sel and ok) else (98, 90, 122) if ok else (44, 44, 58)
-            pygame.draw.rect(surf, border, r, 2 if (sel and ok) else 1)
+            border = (248, 206, 86) if sel else (98, 90, 122)
+            pygame.draw.rect(surf, border, r, 2 if sel else 1)
             # level number badge
-            badge = pygame.Rect(r.x + 8, r.y + 5, 18, 18)
-            pygame.draw.rect(surf, accent if ok else (36, 36, 48), badge)
-            gfx.text(surf, "%02d" % (i + 1), badge.center, 13, (16, 14, 20) if ok else (86, 86, 102), center=True, shadow=False)
+            badge = pygame.Rect(r.x + 8, r.y + 8, 20, 20)
+            pygame.draw.rect(surf, accent, badge)
+            gfx.text(surf, "%02d" % (i + 1), badge.center, 14, (16, 14, 20), center=True, shadow=False)
             # name & status tag
-            col = (255, 236, 140) if (sel and ok) else (216, 218, 232) if ok else (78, 78, 96)
-            lbl = self.names[i] if ok else "LOCKED"
-            fsize = 11 if len(lbl) > 22 else 13
-            gfx.text(surf, lbl, (r.x + 30, r.y + (9 if fsize == 11 else 8)), fsize, col)
+            col = (255, 236, 140) if sel else (216, 218, 232)
+            lbl = self.names[i]
+            fsize = 12 if len(lbl) > 22 else 14
+            gfx.text(surf, lbl, (r.x + 34, r.y + (12 if fsize == 12 else 11)), fsize, col)
             if done:
                 gfx.text(surf, "OK", (r.right - 14, r.centery), 11, (148, 242, 92), center=True)
-            elif i in (4, 9) and ok:
+            elif i == MAX_LEVEL - 1:
                 gfx.text(surf, "BOSS", (r.right - 18, r.centery), 10, (244, 86, 78), center=True)
-        gfx.text(surf, "Arrows: Navigate   Enter/Click: Deploy   Esc: Back", (W // 2, H - 13), 12, (142, 144, 168), center=True)
+        gfx.text(surf, "All Levels Unlocked   Enter/Click: Play   Esc: Back", (W // 2, H - 13), 12, (142, 144, 168), center=True)
 
 
 class LoadoutScene(Scene):
@@ -513,9 +523,13 @@ class StoryScene(Scene):
 
     def big(self, name):
         if name not in StoryScene._big:
-            if not os.path.exists(path("assets", "images", name + ".png")):
+            if not gfx.has_img(name):
                 return None
-            StoryScene._big[name] = pygame.transform.scale(gfx.img(name), (W, H))
+            im = gfx.img(name)
+            w, h = im.get_size()
+            # Keep exact integer multiples (like 960x540 -> 480x270) crisp nearest-neighbor!
+            fn = pygame.transform.smoothscale if (w % W != 0 or h % H != 0) and w > W * 1.5 else pygame.transform.scale
+            StoryScene._big[name] = fn(im, (W, H))
         return StoryScene._big[name]
 
     def advance(self):

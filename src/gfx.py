@@ -11,17 +11,28 @@ _fonts = {}
 _white = {}
 
 
+def _find_img(name):
+    for ext in (".png", ".jpg", ".jpeg", ".webp"):
+        p = path("assets", "images", name + ext)
+        if os.path.exists(p):
+            return p
+    return None
+
+
 def has_img(name):
     if name not in _exists:
-        _exists[name] = os.path.exists(path("assets", "images", name + ".png"))
+        _exists[name] = _find_img(name) is not None
     return _exists[name]
 
 
 def img(name):
     if name not in _cache:
+        p = _find_img(name)
         try:
-            s = pygame.image.load(path("assets", "images", name + ".png")).convert_alpha()
+            s = pygame.image.load(p).convert_alpha() if p else None
         except (pygame.error, FileNotFoundError):
+            s = None
+        if s is None:
             s = pygame.Surface((16, 16))
             s.fill((255, 0, 255))
         _cache[name] = s

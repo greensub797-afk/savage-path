@@ -2,7 +2,7 @@ import os
 import sys
 import json
 import pygame
-from .settings import W, H, path, load_settings, load_save, write_save, DEFAULT_SAVE
+from .settings import W, H, MAX_LEVEL, path, load_settings, load_save, write_save, DEFAULT_SAVE
 from .audio import Audio
 from .play import PlayScene
 from .scenes import (MenuScene, SettingsScene, LevelSelectScene, LoadoutScene, StoryScene, ResultScene, EndingScene)
@@ -11,7 +11,9 @@ import copy
 
 
 def ensure_assets():
-    if not os.path.exists(path("assets", "music", "boss.wav")) or not os.path.exists(path("levels", "level10.json")):
+    if (not os.path.exists(path("assets", "music", "boss.wav"))
+            or not os.path.exists(path("levels", "level%02d.json" % MAX_LEVEL))
+            or os.path.exists(path("levels", "level%02d.json" % (MAX_LEVEL + 1)))):
         sys.path.insert(0, path("tools"))
         import generate_assets
         generate_assets.generate()
@@ -43,12 +45,14 @@ class Game:
         items = []
         if self.save["started"]:
             items.append(("Continue (Level %d)" % self.save["continue_level"], lambda: self.start_level(self.save["continue_level"])))
-        items += [("Play", self.play_menu), ("Settings", lambda: self.set_scene(SettingsScene(self, self.goto_menu))),
+        items += [("Play", self.play_menu),
+                  ("Select Level", lambda: self.set_scene(LevelSelectScene(self))),
+                  ("Settings", lambda: self.set_scene(SettingsScene(self, self.goto_menu))),
                   ("Quit", self.quit)]
         self.set_scene(MenuScene(self, "SAVAGE PATH", items, subtitle="Revenge in the rain"))
 
     def play_menu(self):
-        items = [("New Game", self.new_game), ("Level Select", lambda: self.set_scene(LevelSelectScene(self))),
+        items = [("New Game", self.new_game), ("Select Level", lambda: self.set_scene(LevelSelectScene(self, self.play_menu))),
                  ("Back", self.goto_menu)]
         self.set_scene(MenuScene(self, "PLAY", items, back=self.goto_menu))
 
@@ -82,6 +86,7 @@ class Game:
 
     def pause(self, play):
         items = [("Resume", lambda: self.resume(play)),
+                 ("Select Level", lambda: self.set_scene(LevelSelectScene(self, lambda: self.pause(play)))),
                  ("Settings", lambda: self.set_scene(SettingsScene(self, lambda: self.pause(play)))),
                  ("Main Menu", self.goto_menu)]
         self.set_scene(ResultScene(self, "PAUSED", [], items, behind=play))
@@ -101,10 +106,10 @@ class Game:
                 self.save["unlocked"].append(r)
         if lid not in self.save["completed"]:
             self.save["completed"].append(lid)
-        nxt = min(10, lid + 1)
+        nxt = min(MAX_LEVEL, lid + 1)
         self.save["max_level"] = max(self.save["max_level"], nxt)
         self.save["continue_level"] = nxt
-        if lid >= 10:
+        if lid >= MAX_LEVEL:
             self.save["started"] = False
             write_save(self.save)
             self.audio.rain(True)

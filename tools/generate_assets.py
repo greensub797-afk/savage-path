@@ -381,21 +381,13 @@ LEVELS = [
      "Reward: Melee weapon (3)"),
     (3, "Ruined Village", "village", (740, 460), True, [{"monster": 4, "zombie": 2}, {"zombie": 5, "monster": 3}, {"zombie": 7, "monster": 4}], ["shotgun"],
      "Reward: Shotgun (1) - swap in the loadout screen"),
-    (4, "River Bridge", "bridge", (800, 400), True, [{"soldier": 3, "monster": 3}, {"soldier": 4, "monster": 4}, {"soldier": 6, "monster": 5}], [], ""),
-    (5, "Camp Fall - Elite Soldier", "camp", (820, 500), True, [{"soldier": 3, "mutant_soldier": 2}, {"elite_boss": 1, "soldier": 2, "mutant_soldier": 2}], [], ""),
-    (6, "Mountain Pass", "mountain", (880, 520), True,
-     [{"monster": 4, "zombie": 3, "soldier": 3}, {"mutant_monster": 2, "mutant_soldier": 3, "soldier": 2},
-      {"mini_elite": 1, "mutant_monster": 2, "monster": 3, "zombie": 3, "mutant_soldier": 2}], [], ""),
-    (7, "Fortress Outskirts", "fortress", (920, 540), True,
-     [{"monster": 4, "zombie": 4, "soldier": 4}, {"mutant_monster": 3, "mutant_soldier": 3, "soldier": 3},
-      {"mini_elite": 1, "mutant_monster": 3, "monster": 3, "zombie": 3, "mutant_soldier": 3, "soldier": 2}], [], ""),
-    (8, "Fortress Interior", "interior", (960, 560), False,
+    (4, "Underground Research Facility", "underlab", (1000, 600), False,
      [{"robot": 2, "monster": 3, "zombie": 3, "soldier": 3}, {"robot": 2, "mutant_monster": 3, "mutant_soldier": 3, "soldier": 3},
       {"mini_elite": 1, "robot": 2, "mutant_monster": 3, "monster": 3, "zombie": 3, "mutant_soldier": 3}], [], ""),
-    (9, "Storm Rooftop", "roof", (980, 560), True,
+    (5, "Contaminated Power Plant", "power", (1060, 620), True,
      [{"robot": 3, "monster": 3, "zombie": 3, "soldier": 4}, {"robot": 3, "mutant_monster": 4, "mutant_soldier": 3, "soldier": 3, "zombie": 3},
       {"mini_elite": 1, "robot": 3, "mutant_monster": 3, "monster": 3, "zombie": 3, "mutant_soldier": 3, "soldier": 3}], [], ""),
-    (10, "Captain Voss", "roof", (1100, 640), True,
+    (6, "The Mutation Core", "core", (1100, 660), False,
      [{"robot": 2, "mutant_monster": 2, "soldier": 3, "zombie": 3, "monster": 3, "mutant_soldier": 2, "mini_elite": 1}, {"voss": 1}], [], ""),
 ]
 
@@ -407,27 +399,22 @@ EXTRA = {
             props=[["tree_tall", 8], ["tree_med", 8], ["tree_small", 8], ["root", 11], ["bones", 7], ["rock", 3]]),
     3: dict(name="Ruined Village", theme="village", map=[820, 520], rain=True, weather="", ground=[["puddle", 8]],
             props=[["house", 5], ["car", 4], ["debris", 10], ["furniture", 9], ["barrel", 3]]),
-    4: dict(name="River Bridge", theme="bridge", map=[840, 480], rain=True, weather="",
-            ground=[["river", 0.4, 84], ["bridge", 0.3], ["bridge", 0.7]],
-            props=[["barrel", 8], ["plant", 16], ["platform", 4], ["rock", 3]]),
-    5: dict(name="Abandoned Military Outpost", theme="outpost", map=[880, 540], rain=True, weather="ash", ground=[["puddle", 6]],
-            props=[["flag", 6], ["sign", 7], ["jeep", 3], ["heli", 1], ["tank", 2], ["rock", 2], ["barrel", 4]]),
-    6: dict(name="Mountain Pass", theme="mountain", map=[920, 540], rain=False, weather="snow", ground=[],
-            props=[["bigrock", 8], ["pine", 16], ["bush", 10], ["ropebridge", 2], ["rock", 5]]),
-    7: dict(name="Abandoned Quarantine District", theme="quarantine", map=[1000, 600], rain=True, weather="", ground=[["road", 0.55]],
-            props=[["apartment", 3, "top"], ["hospital", 1, "top"], ["shop", 2, "top"], ["shop", 1, "bottom"], ["car", 5], ["bus", 2],
-                   ["truck", 2], ["roadsign", 5], ["trash", 10], ["lamp", 8]]),
-    8: dict(name="Underground Research Facility", theme="underlab", map=[1000, 600], rain=False, weather="", ground=[["grid"], ["stripes"]],
+    4: dict(name="Underground Research Facility", theme="underlab", map=[1000, 600], rain=False, weather="", ground=[["grid"], ["stripes"]],
             props=[["labroom", 3, "top"], ["elevator", 2], ["generator", 4], ["spectank", 6], ["tube", 8], ["cube", 3], ["docs", 10]]),
-    9: dict(name="Contaminated Power Plant", theme="power", map=[1060, 620], rain=True, weather="spores", ground=[["grid"]],
+    5: dict(name="Contaminated Power Plant", theme="power", map=[1060, 620], rain=True, weather="spores", ground=[["grid"]],
             props=[["cooling", 2, "top"], ["metalplat", 4], ["reactor", 2], ["generator", 3], ["turbine", 2], ["pipe", 9],
                    ["crate", 8], ["panel", 4]]),
-    10: dict(name="The Mutation Core", theme="core", map=[1100, 660], rain=False, weather="spores", ground=[["grid"], ["conduits"]],
-             props=[["core", 1, "centerc"], ["pillar", 8], ["breakgen", 3], ["switch", 3], ["energygen", 3], ["tube", 6]]),
+    6: dict(name="The Mutation Core", theme="core", map=[1100, 660], rain=False, weather="spores", ground=[["grid"], ["conduits"]],
+            props=[["core", 1, "centerc"], ["pillar", 8], ["breakgen", 3], ["switch", 3], ["energygen", 3], ["tube", 6]]),
 }
 
 
 def make_levels():
+    lvl_dir = os.path.join(ROOT, "levels")
+    if os.path.isdir(lvl_dir):
+        for fn in os.listdir(lvl_dir):
+            if fn.startswith("level") and fn.endswith(".json"):
+                os.remove(os.path.join(lvl_dir, fn))
     for lid, name, theme, size, rain, waves, reward, rtext in LEVELS:
         d = {"id": lid, "name": name, "theme": theme, "map": list(size), "rain": rain, "waves": waves,
              "reward": reward, "reward_text": rtext}

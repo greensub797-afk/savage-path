@@ -9,18 +9,19 @@ import pygame
 from src.game import Game
 from src.play import PlayScene
 from src.scenes import LevelSelectScene, SettingsScene, LoadoutScene, EndingScene, StoryScene
+from src.settings import MAX_LEVEL
 from src.story import INTRO
 
 g = Game()
 g.save["unlocked"] = ["pistol", "rifle", "grenade", "melee", "shotgun"]
-g.save["max_level"] = 10
+g.save["max_level"] = MAX_LEVEL
 for sc in (LevelSelectScene(g), SettingsScene(g, g.goto_menu), LoadoutScene(g, 1), StoryScene(g, INTRO[1], lambda: None)):
     g.set_scene(sc)
     for _ in range(30):
         sc.update(0.03)
         sc.draw(g.screen)
 g.goto_menu(); g.play_menu(); g.pause_ok = True
-for lid in range(1, 11):
+for lid in range(1, MAX_LEVEL + 1):
     g.save["primary"] = random.choice(["rifle", "shotgun"])
     sc = PlayScene(g, lid)
     g.set_scene(sc)
@@ -59,7 +60,7 @@ print("ending stage", e.stage)
 
 # Voss boss fight: exercise every attack, summon stage and the potion transition
 g.save["primary"] = "rifle"
-sc = PlayScene(g, 10)
+sc = PlayScene(g, MAX_LEVEL)
 g.set_scene(sc)
 p = sc.player
 p.max_hp = p.hp = 10 ** 9

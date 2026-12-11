@@ -1,59 +1,76 @@
 {
   "id": 5,
-  "name": "Abandoned Military Outpost",
-  "theme": "outpost",
+  "name": "Contaminated Power Plant",
+  "theme": "power",
   "map": [
-    880,
-    540
+    1060,
+    620
   ],
   "rain": true,
   "waves": [
     {
-      "soldier": 3,
-      "mutant_soldier": 2
+      "robot": 3,
+      "monster": 3,
+      "zombie": 3,
+      "soldier": 4
     },
     {
-      "elite_boss": 1,
-      "soldier": 2,
-      "mutant_soldier": 2
+      "robot": 3,
+      "mutant_monster": 4,
+      "mutant_soldier": 3,
+      "soldier": 3,
+      "zombie": 3
+    },
+    {
+      "mini_elite": 1,
+      "robot": 3,
+      "mutant_monster": 3,
+      "monster": 3,
+      "zombie": 3,
+      "mutant_soldier": 3,
+      "soldier": 3
     }
   ],
   "reward": [],
   "reward_text": "",
-  "weather": "ash",
+  "weather": "spores",
   "ground": [
     [
-      "puddle",
-      6
+      "grid"
     ]
   ],
   "props": [
     [
-      "flag",
-      6
+      "cooling",
+      2,
+      "top"
     ],
     [
-      "sign",
-      7
+      "metalplat",
+      4
     ],
     [
-      "jeep",
+      "reactor",
+      2
+    ],
+    [
+      "generator",
       3
     ],
     [
-      "heli",
-      1
-    ],
-    [
-      "tank",
+      "turbine",
       2
     ],
     [
-      "rock",
-      2
+      "pipe",
+      9
     ],
     [
-      "barrel",
+      "crate",
+      8
+    ],
+    [
+      "panel",
       4
     ]
   ]

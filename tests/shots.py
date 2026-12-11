@@ -7,12 +7,13 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import pygame
 from src.game import Game
 from src.play import PlayScene
+from src.settings import MAX_LEVEL
 
 out = sys.argv[1] if len(sys.argv) > 1 else "shots"
 os.makedirs(out, exist_ok=True)
 g = Game()
 g.save["unlocked"] = ["pistol", "rifle", "grenade", "melee", "shotgun"]
-for lid in range(1, 11):
+for lid in range(1, MAX_LEVEL + 1):
     sc = PlayScene(g, lid)
     for _ in range(120):
         sc.update(1 / 30)

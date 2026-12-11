@@ -3,6 +3,7 @@ import os
 import copy
 
 W, H = 480, 270  # internal canvas, scaled up (4x = 1920x1080)
+MAX_LEVEL = 6
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -48,7 +49,11 @@ def save_settings(d):
 
 
 def load_save():
-    return _load("save.json", DEFAULT_SAVE)
+    data = _load("save.json", DEFAULT_SAVE)
+    data["continue_level"] = max(1, min(MAX_LEVEL, int(data.get("continue_level", 1))))
+    data["max_level"] = max(1, min(MAX_LEVEL, int(data.get("max_level", 1))))
+    data["completed"] = [lid for lid in data.get("completed", []) if 1 <= lid <= MAX_LEVEL]
+    return data
 
 
 def write_save(d):

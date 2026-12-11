@@ -1,24 +1,32 @@
 {
   "id": 4,
-  "name": "River Bridge",
-  "theme": "bridge",
+  "name": "Underground Research Facility",
+  "theme": "underlab",
   "map": [
-    840,
-    480
+    1000,
+    600
   ],
-  "rain": true,
+  "rain": false,
   "waves": [
     {
-      "soldier": 3,
-      "monster": 3
+      "robot": 2,
+      "monster": 3,
+      "zombie": 3,
+      "soldier": 3
     },
     {
-      "soldier": 4,
-      "monster": 4
+      "robot": 2,
+      "mutant_monster": 3,
+      "mutant_soldier": 3,
+      "soldier": 3
     },
     {
-      "soldier": 6,
-      "monster": 5
+      "mini_elite": 1,
+      "robot": 2,
+      "mutant_monster": 3,
+      "monster": 3,
+      "zombie": 3,
+      "mutant_soldier": 3
     }
   ],
   "reward": [],
@@ -26,35 +34,41 @@
   "weather": "",
   "ground": [
     [
-      "river",
-      0.4,
-      84
+      "grid"
     ],
     [
-      "bridge",
-      0.3
-    ],
-    [
-      "bridge",
-      0.7
+      "stripes"
     ]
   ],
   "props": [
     [
-      "barrel",
-      8
+      "labroom",
+      3,
+      "top"
     ],
     [
-      "plant",
-      16
+      "elevator",
+      2
     ],
     [
-      "platform",
+      "generator",
       4
     ],
     [
-      "rock",
+      "spectank",
+      6
+    ],
+    [
+      "tube",
+      8
+    ],
+    [
+      "cube",
       3
+    ],
+    [
+      "docs",
+      10
     ]
   ]
 }

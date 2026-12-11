@@ -1,55 +1,62 @@
 {
   "id": 6,
-  "name": "Mountain Pass",
-  "theme": "mountain",
+  "name": "The Mutation Core",
+  "theme": "core",
   "map": [
-    920,
-    540
+    1100,
+    660
   ],
   "rain": false,
   "waves": [
     {
-      "monster": 4,
+      "robot": 2,
+      "mutant_monster": 2,
+      "soldier": 3,
       "zombie": 3,
-      "soldier": 3
-    },
-    {
-      "mutant_monster": 2,
-      "mutant_soldier": 3,
-      "soldier": 2
-    },
-    {
-      "mini_elite": 1,
-      "mutant_monster": 2,
       "monster": 3,
-      "zombie": 3,
-      "mutant_soldier": 2
+      "mutant_soldier": 2,
+      "mini_elite": 1
+    },
+    {
+      "voss": 1
     }
   ],
   "reward": [],
   "reward_text": "",
-  "weather": "snow",
-  "ground": [],
+  "weather": "spores",
+  "ground": [
+    [
+      "grid"
+    ],
+    [
+      "conduits"
+    ]
+  ],
   "props": [
     [
-      "bigrock",
+      "core",
+      1,
+      "centerc"
+    ],
+    [
+      "pillar",
       8
     ],
     [
-      "pine",
-      16
+      "breakgen",
+      3
     ],
     [
-      "bush",
-      10
+      "switch",
+      3
     ],
     [
-      "ropebridge",
-      2
+      "energygen",
+      3
     ],
     [
-      "rock",
-      5
+      "tube",
+      6
     ]
   ]
 }
