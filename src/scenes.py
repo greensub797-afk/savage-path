@@ -638,17 +638,24 @@ class ResultScene(Scene):
 
 
 class EndingScene(Scene):
-    """Three still images with text, then THE END."""
+    """Three still images with text, then THE END with scrolling Assets & Credits."""
 
     def __init__(self, game, done):
         self.game, self.done = game, done
         self.stage = 0
+        self.scroll = 0.0
         self.bd = Backdrop(game, (10, 14, 28), (30, 30, 48))
         self.story = StoryScene(game, ENDING, lambda: self._finish())
+        try:
+            with open(path("CREDITS.txt"), "r", encoding="utf-8") as f:
+                self.credits = [ln.rstrip("\r\n") for ln in f]
+        except OSError:
+            self.credits = ["SAVAGE PATH - Original Art & Audio"]
         game.audio.music("menu")
 
     def _finish(self):
         self.stage = 1
+        self.scroll = 0.0
         self.game.audio.play("win")
 
     def event(self, ev):
@@ -661,6 +668,11 @@ class EndingScene(Scene):
         self.bd.update(dt)
         if self.stage == 0:
             self.story.update(dt)
+        else:
+            self.scroll += 18.0 * dt
+            total_h = len(self.credits) * 13 + 120
+            if self.scroll > total_h:
+                self.scroll = 0.0
 
     def draw(self, surf):
         if self.stage == 0:
@@ -668,6 +680,25 @@ class EndingScene(Scene):
             return
         self.bd.draw(surf)
         self.bd.draw_fx(surf)
-        draw_title(surf, "THE END", y=104, size=56, color=(238, 238, 246))
-        gfx.text(surf, "Thanks for playing SAVAGE PATH", (W // 2, 152), 18, (186, 188, 210), center=True)
-        gfx.text(surf, "Press any key to return to menu", (W // 2, 198), 13, (140, 142, 166), center=True)
+        draw_title(surf, "THE END", y=28, size=42, color=(238, 238, 246))
+        gfx.text(surf, "Thanks for playing SAVAGE PATH", (W // 2, 58), 14, (206, 208, 226), center=True)
+
+        # Scrolling Assets & Credits panel from CREDITS.txt
+        box = pygame.Rect(34, 74, W - 68, H - 102)
+        draw_panel(surf, box, accent=(208, 52, 56), alpha=195)
+        clip = surf.get_clip()
+        surf.set_clip(box.inflate(-6, -6))
+        y0 = box.bottom - int(self.scroll)
+        for i, line in enumerate(self.credits):
+            y = y0 + i * 13
+            if y < box.top - 14 or y > box.bottom + 4:
+                continue
+            if line.endswith(":") or (line and line[0].isdigit() and "." in line[:4]):
+                col = (248, 206, 86)
+            elif line.startswith("-") or line.startswith("="):
+                col = (182, 224, 152) if line.startswith("-") else (120, 70, 80)
+            else:
+                col = (210, 212, 226)
+            gfx.text(surf, line, (box.x + 10, y), 11, col, shadow=False)
+        surf.set_clip(clip)
+        gfx.text(surf, "Press any key to return to menu", (W // 2, H - 14), 12, (150, 152, 178), center=True)
